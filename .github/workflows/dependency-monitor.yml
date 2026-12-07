@@ -52,8 +52,19 @@ jobs:
               .advisories
               | to_entries[]
               | select(.value.severity == "high" or .value.severity == "critical")
-              | "- 패키지: \(.value.module_name)\n- 심각도: \(.value.severity | ascii_upcase)\n- 취약점: \(.value.title)\n- 권고: \(.value.url)"
-            ] | join("\n\n")
+              | {
+                  package: .value.module_name,
+                  severity: (.value.severity | ascii_upcase),
+                  title: .value.title
+                }
+            ]
+            | group_by([.package, .severity])
+            | map(
+                "패키지: \(.[0].package)\n" +
+                "심각도: \(.[0].severity)\n" +
+                (map("취약점: \(.title)") | join("\n"))
+              )
+            | join("\n\n")
           ') || exit 1
 
           {
