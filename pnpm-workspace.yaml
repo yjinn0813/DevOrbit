@@ -14,3 +14,4 @@ overrides:
   '@vercel/node>path-to-regexp': '6.3.0'
   '@vercel/node>undici': '6.29.1'
   '@vercel/static-config>ajv': '8.20.0'
+  tar: '8.0.5'
